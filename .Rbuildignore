@@ -1,3 +1,7 @@
 ^transporteba\.Rproj$
 ^\.Rproj\.user$
 ^README\.Rmd$
+^LICENSE\.md$
+^data_raw$
+^Instrucciones\.md$
+^\.github$

@@ -1,22 +1,31 @@
 Package: transporteba
-Title: What the Package Does (One Line, Title Case)
+Title: Análisis del Transporte Público del Área Metropolitana de Buenos Aires
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+    person("Joaquín", "Larroux", , "joaquinlarroux@gmail.com", role = c("aut", "cre"))
+Description: Herramientas para analizar el transporte público del Área
+    Metropolitana de Buenos Aires. Permite calcular la cantidad anual de
+    pasajeros de colectivo, subte y tren, y el aumento porcentual de las
+    tarifas entre dos años. Incluye los conjuntos de datos 'pasajeros', con
+    datos mensuales por modo de transporte, y 'tarifas', con la tarifa mínima
+    de cada modo por año.
+License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Suggests: 
-    knitr,
-    rmarkdown,
-    testthat (>= 3.0.0)
-VignetteBuilder: knitr
 URL: https://github.com/joaquin0307/transporteba
 BugReports: https://github.com/joaquin0307/transporteba/issues
 Depends: 
-    R (>= 3.5)
+    R (>= 4.1.0)
+Imports: 
+    cli,
+    dplyr,
+    lubridate
+Suggests: 
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
 LazyData: true
 Config/roxygen2/version: 8.1.1
-Config/testthat/edition: 3
