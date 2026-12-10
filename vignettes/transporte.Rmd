@@ -1,8 +1,8 @@
 ---
-title: "transporte"
+title: "Transporte público en el AMBA"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{transporte}
+  %\VignetteIndexEntry{Transporte público en el AMBA}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -30,7 +30,9 @@ la tarifa mínima de cada modo por año.
 Miramos las primeras filas de cada conjunto de datos.
 
 ```{r datos}
+head(pasajeros)
 
+head(tarifas)
 ```
 
 # Pasajeros por año
@@ -39,13 +41,13 @@ La función `pasajeros_anuales()` suma los pasajeros de cada modo en cada año.
 Por defecto el resultado se expresa en millones de pasajeros:
 
 ```{r anuales}
-
+pasajeros_anuales(pasajeros)
 ```
 
 Si queremos la cantidad exacta de pasajeros, sin pasar a millones:
 
 ```{r anuales-exacto}
-
+pasajeros_anuales(pasajeros, en_millones = FALSE)
 ```
 
 # Aumento de las tarifas
@@ -55,13 +57,13 @@ tarifa de un modo entre dos años. Este es el aumento del colectivo entre 2022
 y 2025:
 
 ```{r variacion-colectivo}
-
+variacion_tarifa(tarifas, "Colectivo", desde = 2022, hasta = 2025)
 ```
 
 Y este es el aumento del subte entre 2024 y 2025:
 
 ```{r variacion-subte}
-
+variacion_tarifa(tarifas, "Subte", desde = 2024, hasta = 2025)
 ```
 
 # Evolución de los pasajeros
@@ -70,6 +72,13 @@ Con el conjunto de datos `pasajeros` graficamos con **ggplot2** la evolución
 mensual de los pasajeros de cada modo, en un panel separado para cada uno
 (porque el colectivo tiene muchos más pasajeros que el subte y el tren).
 
-```{r grafico}
-
+```{r grafico, fig.width = 7, fig.height = 6, warning = FALSE}
+ggplot2::ggplot(pasajeros, ggplot2::aes(x = fecha, y = pasajeros)) +
+  ggplot2::geom_line(color = "steelblue") +
+  ggplot2::facet_wrap(~ modo, ncol = 1, scales = "free_y") +
+  ggplot2::labs(
+    title = "Pasajeros por mes y modo de transporte",
+    x = "Fecha",
+    y = "Pasajeros"
+  )
 ```
