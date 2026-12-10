@@ -1,0 +1,75 @@
+---
+title: "transporte"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{transporte}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(transporteba)
+```
+
+# Introducción
+
+Este paquete reúne funciones para analizar el transporte público del Área
+Metropolitana de Buenos Aires. Incluye dos conjuntos de datos: `pasajeros`, con
+la cantidad mensual de pasajeros de colectivo, subte y tren, y `tarifas`, con
+la tarifa mínima de cada modo por año.
+
+# Los conjuntos de datos
+
+Miramos las primeras filas de cada conjunto de datos.
+
+```{r datos}
+
+```
+
+# Pasajeros por año
+
+La función `pasajeros_anuales()` suma los pasajeros de cada modo en cada año.
+Por defecto el resultado se expresa en millones de pasajeros:
+
+```{r anuales}
+
+```
+
+Si queremos la cantidad exacta de pasajeros, sin pasar a millones:
+
+```{r anuales-exacto}
+
+```
+
+# Aumento de las tarifas
+
+La función `variacion_tarifa()` calcula cuánto aumentó (en porcentaje) la
+tarifa de un modo entre dos años. Este es el aumento del colectivo entre 2022
+y 2025:
+
+```{r variacion-colectivo}
+
+```
+
+Y este es el aumento del subte entre 2024 y 2025:
+
+```{r variacion-subte}
+
+```
+
+# Evolución de los pasajeros
+
+Con el conjunto de datos `pasajeros` graficamos con **ggplot2** la evolución
+mensual de los pasajeros de cada modo, en un panel separado para cada uno
+(porque el colectivo tiene muchos más pasajeros que el subte y el tren).
+
+```{r grafico}
+
+```
