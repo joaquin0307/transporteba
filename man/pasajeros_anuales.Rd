@@ -2,13 +2,26 @@
 % Please edit documentation in R/pasajeros_anuales.R
 \name{pasajeros_anuales}
 \alias{pasajeros_anuales}
-\title{Pasajeros anuales}
+\title{Pasajeros anuales por modo de transporte}
 \usage{
 pasajeros_anuales(datos, en_millones = TRUE)
 }
 \arguments{
-\item{datos}{datos}
+\item{datos}{Un data frame con la estructura de \link{pasajeros}. Tiene que
+tener las columnas \code{fecha}, \code{modo} y \code{pasajeros}.}
+
+\item{en_millones}{\code{TRUE} o \code{FALSE}. Si es \code{TRUE} (por defecto), el total
+se expresa en millones de pasajeros. Si es \code{FALSE}, en cantidad exacta.}
+}
+\value{
+Un data frame con las columnas \code{modo}, \code{anio} y \code{pasajeros},
+ordenado por \code{modo} y \code{anio}. Los meses sin datos no se suman.
 }
 \description{
-Calcula pasajeros.
+Suma los pasajeros de cada modo de transporte en cada año.
+}
+\examples{
+pasajeros_anuales(pasajeros)
+pasajeros_anuales(pasajeros, en_millones = FALSE)
+
 }
