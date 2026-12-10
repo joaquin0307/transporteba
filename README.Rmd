@@ -1,0 +1,63 @@
+---
+output: github_document
+---
+
+<!-- README.md se genera a partir de README.Rmd. Editar este archivo. -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# transporteba
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/joaquin0307/transporteba/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/joaquin0307/transporteba/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
+`transporteba` es un paquete de R para analizar el transporte público del
+Área Metropolitana de Buenos Aires. Incluye dos conjuntos de datos,
+`pasajeros` (pasajeros por mes de colectivo, subte y tren) y `tarifas`
+(tarifa mínima de cada modo por año), y dos funciones:
+
+| Función | Qué hace |
+|---|---|
+| `pasajeros_anuales()` | Suma los pasajeros de cada modo en cada año, en millones o en cantidad exacta. |
+| `variacion_tarifa()` | Calcula el aumento porcentual de la tarifa de un modo entre dos años. |
+
+## Instalación
+
+Se puede instalar la versión en desarrollo desde GitHub:
+
+``` r
+# install.packages("devtools")
+devtools::install_github("joaquin0307/transporteba")
+```
+
+## Ejemplos rápidos
+
+```{r}
+library(transporteba)
+```
+
+Pasajeros por año de cada modo, en millones:
+
+```{r}
+pasajeros_anuales(pasajeros)
+```
+
+Aumento porcentual de la tarifa del colectivo entre 2022 y 2025:
+
+```{r}
+variacion_tarifa(tarifas, "Colectivo", desde = 2022, hasta = 2025)
+```
+
+Para un ejemplo más completo, ver la viñeta:
+`vignette("transporte", package = "transporteba")`.
+
+## Uso de IA
+
+Parte del código de este paquete se generó con Claude (Anthropic).
+Sesión: COMPLETAR_CON_EL_LINK
